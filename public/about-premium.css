@@ -5,9 +5,9 @@ body.about-editorial {
     --about-ink: #2d2d2d;
     --about-copy: #625f59;
     --about-muted: #918b82;
-    --about-gold: #3fbbc0;
-    --about-gold-deep: #2b9a9f;
-    --about-line: rgba(63, 187, 192, 0.28);
+    --about-gold: #17959a;
+    --about-gold-deep: #0f7276;
+    --about-line: rgba(23, 149, 154, 0.28);
     --about-soft-line: #dbe9ea;
     background: var(--about-paper);
     color: var(--about-ink);
@@ -366,7 +366,7 @@ body.about-editorial .qual-card::before {
     position: absolute;
     top: 1.35rem;
     right: 1.5rem;
-    color: rgba(63, 187, 192, 0.35);
+    color: rgba(23, 149, 154, 0.35);
     font-family: "Playfair Display", serif;
     font-size: 1.8rem;
 }
@@ -526,7 +526,7 @@ body.about-editorial .profile-card-header {
     padding: 2.5rem;
     text-align: left;
     background: transparent;
-    border-bottom: 1px solid rgba(63, 187, 192, 0.45);
+    border-bottom: 1px solid rgba(23, 149, 154, 0.45);
 }
 
 body.about-editorial .profile-card-header h3 {

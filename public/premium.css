@@ -1,6 +1,6 @@
 /* Regal minimalist refinement layer — loaded after the original static theme */
 :root{
-  --pg:#3fbbc0;--pg-deep:#2b9a9f;--pg-pale:#d9eeef;--paper:#faf9f6;
+  --pg:#17959a;--pg-deep:#0f7276;--pg-pale:#d9eeef;--paper:#faf9f6;
   --surface:#ffffff;--ink:#191919;--copy:#55514b;--line:#d6e5e6;--night:#191919;
   --night-soft:#282725;--on-night:#f0f8f8;
 }
@@ -134,7 +134,7 @@ body .membership-card:hover::before{color:var(--pg-pale);transform:translateY(-4
 body .membership-icon{width:52px!important;height:72px!important;min-width:52px!important;border-radius:0!important;display:flex!important;align-items:center;justify-content:center;background:var(--night)!important;border:0!important;color:var(--pg)!important;font-size:1rem!important;clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%)}
 body .membership-icon i{color:var(--pg)!important}
 body .education-section .membership-icon{background:transparent!important;border:1px solid var(--pg)!important;clip-path:none!important}
-body .education-section .membership-icon i{color:#3fbbc0!important}
+body .education-section .membership-icon i{color:#17959a!important}
 body .education-section .membership-card:hover .membership-icon{background:var(--pg)!important}
 body .education-section .membership-card:hover .membership-icon i{color:var(--surface)!important}
 body .membership-body{position:relative;z-index:1}
@@ -201,10 +201,10 @@ body .before-after-reveal{position:absolute;z-index:1;inset:0;overflow:hidden;cl
 body .before-after-reveal img{width:100%;max-width:none}
 body .before-after-label{position:absolute;top:1.25rem;z-index:2;min-width:86px;padding:.62rem 1rem;border:1px solid rgba(255,255,255,.32);background:rgba(25,25,25,.78);color:var(--on-night);font-size:.68rem;font-weight:700;letter-spacing:.16em;text-align:center;text-transform:uppercase;backdrop-filter:blur(8px)}
 body .before-label{left:1.25rem}
-body .after-label{right:1.25rem;background:rgba(63, 187, 192,.9)}
+body .after-label{right:1.25rem;background:rgba(23, 149, 154,.9)}
 body .before-after-range{position:absolute;z-index:4;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0}
 body .before-after-handle{position:absolute;z-index:3;top:0;bottom:0;left:var(--reveal);width:3px;transform:translateX(-50%);background:var(--surface);box-shadow:0 0 0 1px rgba(25,25,25,.14),0 0 22px rgba(25,25,25,.12);pointer-events:none}
-body .before-after-handle::before{content:"";position:absolute;top:50%;left:50%;width:58px;height:58px;transform:translate(-50%,-50%);border:2px solid var(--surface);border-radius:50%;background:var(--pg);box-shadow:0 6px 24px rgba(25,25,25,.28),0 0 0 7px rgba(63, 187, 192,.2)}
+body .before-after-handle::before{content:"";position:absolute;top:50%;left:50%;width:58px;height:58px;transform:translate(-50%,-50%);border:2px solid var(--surface);border-radius:50%;background:var(--pg);box-shadow:0 6px 24px rgba(25,25,25,.28),0 0 0 7px rgba(23, 149, 154,.2)}
 body .before-after-handle i{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--surface);font-size:1rem}
 body .before-after-range:focus-visible + .before-after-handle::before{outline:3px solid var(--ink);outline-offset:3px}
 body .before-after-figure figcaption{display:flex;align-items:flex-start;justify-content:center;gap:.65rem;margin:0;padding:1rem 1rem .15rem;color:var(--copy);font-size:.78rem;line-height:1.55;text-align:center}

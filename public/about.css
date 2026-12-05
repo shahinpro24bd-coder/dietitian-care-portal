@@ -4,14 +4,14 @@
             border-radius: 16px;
             overflow: hidden;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            border: 2px dashed rgba(63, 187, 192, 0.25);
+            border: 2px dashed rgba(23, 149, 154, 0.25);
             transition: all 0.4s ease;
         }
 
         .profile-card:hover {
             border-style: solid;
             border-color: var(--bs-primary);
-            box-shadow: 0 20px 60px rgba(63, 187, 192, 0.15);
+            box-shadow: 0 20px 60px rgba(23, 149, 154, 0.15);
         }
 
         .profile-card-header {
@@ -34,7 +34,7 @@
             display: flex;
             align-items: flex-start;
             padding: 0.75rem 0;
-            border-bottom: 1px dashed rgba(63, 187, 192, 0.2);
+            border-bottom: 1px dashed rgba(23, 149, 154, 0.2);
         }
 
         .profile-detail:last-child {
@@ -69,7 +69,7 @@
             position: relative;
             padding-left: 2.5rem;
             padding-bottom: 2rem;
-            border-left: 2px dashed rgba(63, 187, 192, 0.3);
+            border-left: 2px dashed rgba(23, 149, 154, 0.3);
         }
 
         .timeline-item:last-child {
@@ -111,8 +111,8 @@
         .credential-pill {
             display: inline-flex;
             align-items: center;
-            background: rgba(63, 187, 192, 0.08);
-            border: 2px dashed rgba(63, 187, 192, 0.25);
+            background: rgba(23, 149, 154, 0.08);
+            border: 2px dashed rgba(23, 149, 154, 0.25);
             border-radius: 50px;
             padding: 0.5rem 1.2rem;
             margin: 0.3rem;
@@ -142,7 +142,7 @@
             background: #fff;
             border-radius: 14px;
             padding: 1.8rem;
-            border: 2px dashed rgba(63, 187, 192, 0.2);
+            border: 2px dashed rgba(23, 149, 154, 0.2);
             transition: all 0.4s ease;
             height: 100%;
             display: flex;
@@ -154,7 +154,7 @@
             border-color: var(--bs-primary);
             border-style: solid;
             transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(63, 187, 192, 0.12);
+            box-shadow: 0 15px 40px rgba(23, 149, 154, 0.12);
         }
 
         .qual-card .qual-icon {
@@ -162,7 +162,7 @@
             height: 50px;
             min-width: 50px;
             border-radius: 12px;
-            background: linear-gradient(135deg, rgba(63, 187, 192, 0.15), rgba(63, 187, 192, 0.05));
+            background: linear-gradient(135deg, rgba(23, 149, 154, 0.15), rgba(23, 149, 154, 0.05));
             display: flex;
             align-items: center;
             justify-content: center;
@@ -202,7 +202,7 @@
             border-radius: 16px;
             padding: 2rem 1.5rem;
             text-align: center;
-            border: 2px dashed rgba(63, 187, 192, 0.25);
+            border: 2px dashed rgba(23, 149, 154, 0.25);
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             height: 100%;
             position: relative;
@@ -227,7 +227,7 @@
 
         .info-card-dotted:hover {
             transform: translateY(-10px);
-            box-shadow: 0 25px 60px rgba(63, 187, 192, 0.18);
+            box-shadow: 0 25px 60px rgba(23, 149, 154, 0.18);
             border-color: var(--bs-primary);
             border-style: solid;
         }
@@ -241,7 +241,7 @@
             align-items: center;
             justify-content: center;
             margin: 0 auto 1.2rem;
-            box-shadow: 0 8px 25px rgba(63, 187, 192, 0.3);
+            box-shadow: 0 8px 25px rgba(23, 149, 154, 0.3);
             transition: transform 0.4s ease;
         }
 
@@ -303,14 +303,14 @@
         .gallery-img-card {
             border-radius: 14px;
             overflow: hidden;
-            border: 2px dashed rgba(63, 187, 192, 0.2);
+            border: 2px dashed rgba(23, 149, 154, 0.2);
             transition: all 0.4s ease;
         }
 
         .gallery-img-card:hover {
             border-style: solid;
             border-color: var(--bs-primary);
-            box-shadow: 0 15px 40px rgba(63, 187, 192, 0.15);
+            box-shadow: 0 15px 40px rgba(23, 149, 154, 0.15);
             transform: translateY(-5px);
         }
 

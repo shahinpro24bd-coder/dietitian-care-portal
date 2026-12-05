@@ -52,7 +52,7 @@ function shellSource(): string {
     .replace('<a href="blog.html" class="nav-item nav-link">Blog</a>', '<a href="blog.html" class="nav-item nav-link active">Blog</a>')
     .replace(/<h1 class="display-1 animated slideInLeft">Videos<\/h1>/, '<h1 class="display-1 animated slideInLeft">Blog</h1>')
     .replace('<li class="breadcrumb-item active" aria-current="page">Videos</li>', '<li class="breadcrumb-item active" aria-current="page">Blog</li>')
-    .replace("</head>", '<link href="/css/blog.css?v=9" rel="stylesheet"></head>');
+    .replace("</head>", '<link href="/css/blog.css?v=11" rel="stylesheet"></head>');
   return src;
 }
 

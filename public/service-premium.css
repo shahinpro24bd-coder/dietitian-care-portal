@@ -1,6 +1,6 @@
 /* Service page — mirrors the home-page premium treatment cards */
             :root {
-            --primary: #3fbbc0;
+            --primary: #17959a;
             --primary-dark: #024cbf;
             --heading: #1e293b;
             --bg: #f8fafc;
@@ -8,7 +8,7 @@
             --text-muted: #64748b;
             --border: #e2e8f0;
             --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            --shadow-lg: 0 20px 40px -12px rgba(63, 187, 192, 0.20);
+            --shadow-lg: 0 20px 40px -12px rgba(23, 149, 154, 0.20);
         }
 
         /* ===== Premium services section (ser1 – ser18) ===== */
@@ -98,7 +98,7 @@
             background: var(--surface);
             border-radius: 20px;
             overflow: hidden;
-            border: 1px solid rgba(63, 187, 192, 0.18);
+            border: 1px solid rgba(23, 149, 154, 0.18);
             display: flex;
             flex-direction: column;
             opacity: 0;
@@ -114,7 +114,7 @@
         .ser7:hover {
             transform: translateY(-8px);
             box-shadow: 0 28px 56px -18px rgba(43, 154, 159, 0.3);
-            border-color: rgba(63, 187, 192, 0.5);
+            border-color: rgba(23, 149, 154, 0.5);
         }
 
         .ser8 {
@@ -157,7 +157,7 @@
             font-size: 0.85rem;
             letter-spacing: 2px;
             color: #fff;
-            background: rgba(38, 32, 25, 0.38);
+            background: rgba(25, 38, 38, 0.38);
             backdrop-filter: blur(4px);
             border: 1px solid rgba(255, 255, 255, 0.4);
             padding: 0.28rem 0.8rem;
@@ -184,7 +184,7 @@
         .ser12 {
             width: 34px;
             height: 2px;
-            background: linear-gradient(90deg, var(--primary), rgba(63, 187, 192, 0.25));
+            background: linear-gradient(90deg, var(--primary), rgba(23, 149, 154, 0.25));
             margin-bottom: 14px;
             border-radius: 2px;
             flex-shrink: 0;
@@ -205,7 +205,7 @@
         .ser16 {
             margin-top: auto;
             padding-top: 18px;
-            border-top: 1px solid rgba(63, 187, 192, 0.22);
+            border-top: 1px solid rgba(23, 149, 154, 0.22);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -224,7 +224,7 @@
         }
 
         .ser16:hover {
-            color: #2b9a9f;
+            color: #0f7276;
         }
 
         .ser16:hover i {
@@ -287,7 +287,7 @@ body.service-premium{background:#faf9f6}
 body.service-premium .page-header{margin-bottom:0!important}
 body.service-premium .ser6{counter-reset:service-card}
 body.service-premium .ser7{counter-increment:service-card}
-body.service-premium .ser8::before{content:counter(service-card,decimal-leading-zero);position:absolute;top:16px;left:16px;z-index:2;font-family:'Playfair Display',serif;font-size:.85rem;letter-spacing:2px;color:#fff;background:rgba(38,32,25,.38);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.4);padding:.28rem .8rem;border-radius:999px}
+body.service-premium .ser8::before{content:counter(service-card,decimal-leading-zero);position:absolute;top:16px;left:16px;z-index:2;font-family:'Playfair Display',serif;font-size:.85rem;letter-spacing:2px;color:#fff;background:rgba(25, 38, 38,.38);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.4);padding:.28rem .8rem;border-radius:999px}
 body.service-premium .ser14{max-height:0!important;margin:0!important}
 body.service-premium .ser16{cursor:pointer}
 body.service-premium .ser16 .ser17::after{content:' →'}
