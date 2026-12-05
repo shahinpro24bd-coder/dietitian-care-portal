@@ -45,12 +45,13 @@ use the editor.
 
 ## Blog
 - Posts live in `blog_posts` (en/bn fields, `published` flag; anon reads published only, admin-only writes) and are managed in the admin "Blog" tab.
-- `/blog.html` and `/blog/<slug>` are rendered by `src/lib/site-content/blog.server.ts` inside the Videos page shell (same header, banner, CTA, footer) so the design matches; post bodies are plain text turned into escaped HTML by `bodyToHtml`.
+- `/blog.html` and `/blog/<slug>` use `BLOG_SHELL_SOURCE`, an internal layout excluded from the public page registry, so removing the former Videos page cannot break the Blog; post bodies are escaped by `bodyToHtml`.
 - Blog markup uses `bl-*` classes styled in `public/css/blog.css` (teal palette from dieticiansanzida.com, Playfair headings, card overlapping the banner like Videos) so it matches the other pages; bump the `blog.css?v=` query when the CSS changes so visitors don't get a stale copy.
 - Store optional blog videos on the post row and generate embed URLs through the shared YouTube URL parser; allowlisted hosts and validated video IDs prevent arbitrary iframe sources while preserving existing post permissions.
 - Store additional blog pictures in an ordered array on the post row; resolve cover and gallery with the shared media helper and render pictures independently of video so neither hides the other.
 - Enhance the server-rendered blog photo journal with `public/js/blog-gallery.js`; native dialogs and a thumbnail contact sheet provide accessible full-picture browsing without changing stored media.
 
 ## Branding
+- Keep shared navigation interaction styles in `public/theme-gold.css`, loaded after the legacy homepage styles, so every public page uses the same states.
 - Brand colours and logo follow dieticiansanzida.com: teal accent `#3fbbc0` (`--brand-gold*` variables in `public/theme-gold.css` keep their old names but hold the teal shades) and the "DS" emblem in `public/img/site-logo.webp` / `site-emblem.webp`; bump the `?v=` query on local CSS links when stylesheets change so visitors don't keep stale colours.
 - Page copy is sourced from dieticiansanzida.com; after editing `src/site/*.html` text, regenerate `fallback.generated.json` (collectSiteContent per page, carry Bangla for every key).

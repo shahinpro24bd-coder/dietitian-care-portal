@@ -6,7 +6,6 @@ export const Route = createFileRoute("/$page")({
     const labels: Record<string, string> = {
       "about.html": "About",
       "service.html": "Services",
-      "videos.html": "Videos",
       "blog.html": "Blog",
       "appoinment.html": "Appointment",
       "contact.html": "Contact",

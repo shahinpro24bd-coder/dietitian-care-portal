@@ -1,26 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { existsSync } from "node:fs";
-import { resolve } from "node:path";
-import { PAGE_SOURCE } from "./pages.server";
+import { BLOG_SHELL_SOURCE, PAGE_SOURCE } from "./pages.server";
+import { isPageSlug, PAGES } from "./keys";
+import { renderSitePage } from "./render.server";
 
-describe("Videos page", () => {
-  const html = PAGE_SOURCE["videos"] ?? "";
-
-  it("is a published page", () => {
-    expect(html).toBeTruthy();
+describe("Removed Videos page", () => {
+  it("is not publicly available, with or without the HTML extension", async () => {
+    expect(isPageSlug("videos")).toBe(false);
+    expect(PAGES.some((page) => String(page.slug) === "videos")).toBe(false);
+    expect(PAGE_SOURCE["videos"]).toBeUndefined();
+    for (const path of ["/videos", "/videos.html"]) {
+      const response = await renderSitePage(new Request(`https://example.com${path}`), "videos");
+      expect(response.status).toBe(404);
+    }
   });
 
-  it("uses self-hosted covers and links to the client's Facebook page", () => {
-    for (const name of ["video-01", "video-02", "video-03", "short-01", "short-06", "channel-avatar"]) {
-      expect(existsSync(resolve("public/media/youtube", `${name}.webp`))).toBe(true);
-    }
-    expect(html).toContain("https://www.facebook.com/DieticianSanzida");
-    expect(html).not.toMatch(/youtube\.com\/@|instagram\.com/);
-  });
-
-  it("is linked from the menu of every page", () => {
-    for (const [slug, page] of Object.entries(PAGE_SOURCE)) {
-      expect(page, slug).toMatch(/<a href="videos\.html" class="nav-item nav-link[^"]*">Videos<\/a>/);
-    }
+  it("keeps the internal layout needed by the Blog", () => {
+    expect(BLOG_SHELL_SOURCE).toContain("<!-- featured videos -->");
+    expect(BLOG_SHELL_SOURCE).toContain('href="blog.html"');
   });
 });

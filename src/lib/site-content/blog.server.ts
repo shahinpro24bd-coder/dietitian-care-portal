@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { getContentSnapshot, isSiteLang, SITE_LANGS, type SiteLang } from "./server";
-import { PAGE_SOURCE } from "./pages.server";
+import { BLOG_SHELL_SOURCE } from "./pages.server";
 import { renderPage } from "./transform";
 import { bodyToHtml, escapeHtml, pick, youtubeEmbedUrl, blogMedia, type BlogPost } from "./blog";
 
@@ -41,14 +41,13 @@ async function loadPosts(force: boolean): Promise<BlogPost[]> {
   return cache.posts;
 }
 
-/** The Videos page shell (header, banner, CTA, footer) with the videos swapped for blog content. */
+/** Internal layout shell with its former video content replaced by blog content. */
 function shellSource(): string {
-  let src = PAGE_SOURCE["videos"]!;
+  let src = BLOG_SHELL_SOURCE;
   const start = src.indexOf("<!-- featured videos -->");
   const ctaIdx = src.indexOf('<div class="container-fluid py-5">', start);
   if (start !== -1 && ctaIdx !== -1) src = src.slice(0, start) + SLOT + "\n\n" + src.slice(ctaIdx);
   src = src
-    .replace('class="nav-item nav-link active">Videos</a>', 'class="nav-item nav-link">Videos</a>')
     .replace('<a href="blog.html" class="nav-item nav-link">Blog</a>', '<a href="blog.html" class="nav-item nav-link active">Blog</a>')
     .replace(/<h1 class="display-1 animated slideInLeft">Videos<\/h1>/, '<h1 class="display-1 animated slideInLeft">Blog</h1>')
     .replace('<li class="breadcrumb-item active" aria-current="page">Videos</li>', '<li class="breadcrumb-item active" aria-current="page">Blog</li>')
