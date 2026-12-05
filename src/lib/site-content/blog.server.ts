@@ -1,3 +1,4 @@
+import { supabaseEnv } from "../supabase-env.server";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { getContentSnapshot, isSiteLang, SITE_LANGS, type SiteLang } from "./server";
@@ -14,8 +15,7 @@ const UI = {
 let cache: { at: number; posts: BlogPost[] } | null = null;
 async function loadPosts(force: boolean): Promise<BlogPost[]> {
   if (!force && cache && Date.now() - cache.at < 10_000) return cache.posts;
-  const url = process.env["SUPABASE_URL"];
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+  const { url, key } = supabaseEnv();
   if (!url || !key) return [];
   const sb = createClient<Database>(url, key, {
     auth: { storage: undefined, persistSession: false, autoRefreshToken: false },

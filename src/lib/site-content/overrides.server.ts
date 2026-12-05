@@ -1,3 +1,4 @@
+import { supabaseEnv } from "../supabase-env.server";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -15,8 +16,7 @@ let cached: { at: number; value: SiteOverrides } | null = null;
 
 export async function getSiteOverrides(force = false): Promise<SiteOverrides> {
   if (!force && cached && Date.now() - cached.at < TTL_MS) return cached.value;
-  const url = process.env["SUPABASE_URL"];
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+  const { url, key } = supabaseEnv();
   if (!url || !key) return EMPTY;
   try {
     const sb = createClient<Database>(url, key, {

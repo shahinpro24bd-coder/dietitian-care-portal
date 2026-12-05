@@ -1,3 +1,4 @@
+import { supabaseEnv } from "@/lib/supabase-env.server";
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
@@ -22,8 +23,9 @@ export const Route = createFileRoute("/api/public/appointment-request")({
         } catch {
           return Response.json({ ok: false }, { status: 400 });
         }
-        const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-        const sb = createClient<Database>(process.env["SUPABASE_URL"]!, key, {
+        const env = supabaseEnv();
+        const key = env.key!;
+        const sb = createClient<Database>(env.url!, key, {
           auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
           global: {
             fetch: (input, init) => {

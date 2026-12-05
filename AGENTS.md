@@ -55,3 +55,6 @@ use the editor.
 - Keep shared navigation interaction styles in `public/theme-gold.css`, loaded after the legacy homepage styles, so every public page uses the same states.
 - Brand colours and logo follow dieticiansanzida.com: teal accent `#3fbbc0` (`--brand-gold*` variables in `public/theme-gold.css` keep their old names but hold the teal shades) and the "DS" emblem in `public/img/site-logo.webp` / `site-emblem.webp`; bump the `?v=` query on local CSS links when stylesheets change so visitors don't keep stale colours.
 - Page copy is sourced from dieticiansanzida.com; after editing `src/site/*.html` text, regenerate `fallback.generated.json` (collectSiteContent per page, carry Bangla for every key).
+
+## Hosting
+- The site is also hosted on Vercel, which has no runtime Supabase vars or service-role key: server code reads Supabase config via `src/lib/supabase-env.server.ts` (falls back to build-inlined VITE_* values) and must not need the service-role key.
