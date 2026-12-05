@@ -6,6 +6,7 @@ import { AdminDashboard } from "@/components/admin/AdminDashboard";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { ADMIN_EMAIL, ensureAdminAccount } from "@/lib/admin.functions";
+import { PrivateImage } from "@/components/admin/PrivateImage";
 
 const PAGES = [
   { slug: "index", label: "Home" },
@@ -357,7 +358,7 @@ function Editor({ onSignOut, onBack, initialPage }: { onSignOut: () => void; onB
                   className="block w-full"
                   title="Show on page"
                 >
-                  <img src={img.url} alt={img.slot} className="h-24 w-full rounded object-cover" />
+                  <PrivateImage src={img.url} alt={img.slot} className="h-24 w-full rounded object-cover" />
                 </button>
                 <Button
                   type="button"

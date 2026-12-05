@@ -3,6 +3,7 @@ import { ArrowLeft, Eye, EyeOff, ExternalLink, Heading2, ImagePlus, List, Pencil
 import { supabase } from "@/integrations/supabase/client";
 import { slugify, youtubeVideoId, youtubeEmbedUrl, type BlogPost } from "@/lib/site-content/blog";
 import { Button } from "@/components/ui/button";
+import { PrivateImage } from "@/components/admin/PrivateImage";
 
 const btn = "inline-flex items-center justify-center gap-2 rounded-md border border-border bg-background px-3 py-1.5 text-sm hover:bg-muted";
 const btnAccent = "inline-flex items-center justify-center gap-2 rounded-md border border-admin-accent bg-admin-accent px-4 py-2 text-sm font-medium text-admin-accent-foreground hover:opacity-90 disabled:opacity-50";
@@ -172,7 +173,7 @@ export function BlogManager() {
                 <Button type="button" variant="outline" size="sm" onClick={() => set("youtube_url", null)}><Trash2 className="size-4" /> Remove video</Button>
               </div> : null}
               <div className="flex flex-wrap items-center gap-4">
-                <img src={edit.cover_image || DEFAULT_COVER} alt="Cover" className="h-24 w-40 rounded-md bg-muted object-contain" />
+                <PrivateImage src={edit.cover_image || DEFAULT_COVER} alt="Cover" className="h-24 w-40 rounded-md bg-muted object-contain" />
                 <div className="flex flex-col gap-2">
                   <input ref={coverInputRef} type="file" accept="image/*" aria-label="Cover picture" className="hidden" onChange={(e) => { const files = Array.from(e.target.files ?? []); e.target.value = ""; void upload(files); }} />
                   <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => coverInputRef.current?.click()}><ImagePlus className="size-4" /> {edit.cover_image ? "Change cover picture" : "Choose cover picture"}</Button>
@@ -187,7 +188,7 @@ export function BlogManager() {
                 </div>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                   {edit.gallery_images.map((path, i) => <div key={path} className="min-w-0 space-y-2">
-                    <img src={path} alt={`Additional picture ${i + 1}`} className="h-32 w-full rounded-md bg-muted object-contain" />
+                    <PrivateImage src={path} alt={`Additional picture ${i + 1}`} className="h-32 w-full rounded-md bg-muted object-contain" />
                     <div className="flex items-center justify-between gap-2"><span className="text-xs text-muted-foreground">{i + 1}</span><Button type="button" variant="ghost" size="icon" disabled={busy} title={`Remove picture ${i + 1}`} aria-label={`Remove picture ${i + 1}`} onClick={() => set("gallery_images", edit.gallery_images.filter((_, index) => index !== i))}><Trash2 className="size-4" /></Button></div>
                   </div>)}
                 </div>
@@ -203,7 +204,7 @@ export function BlogManager() {
             <div className={card}>
               <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">Card preview</p>
               <div className="overflow-hidden rounded-lg border border-border">
-                <img src={edit.cover_image || DEFAULT_COVER} alt="" className="aspect-[10/7] w-full bg-muted object-contain" />
+                <PrivateImage src={edit.cover_image || DEFAULT_COVER} alt="" className="aspect-[10/7] w-full bg-muted object-contain" />
                 <div className="space-y-1 p-3"><p className="font-semibold leading-snug">{title}</p><p className="line-clamp-3 text-sm text-muted-foreground">{excerpt}</p></div>
               </div>
             </div>
@@ -242,7 +243,7 @@ export function BlogManager() {
         <ul className="space-y-3">
           {shown.map((p) => (
             <li key={p.id} className={`${card} grid gap-4 p-3 sm:grid-cols-[120px_minmax(0,1fr)_auto] sm:items-center`}>
-              <img src={p.cover_image || DEFAULT_COVER} alt="" className="hidden h-20 w-[120px] rounded-md object-cover sm:block" />
+              <PrivateImage src={p.cover_image || DEFAULT_COVER} alt="" className="hidden h-20 w-[120px] rounded-md object-cover sm:block" />
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${p.published ? "bg-admin-accent text-admin-accent-foreground" : "bg-muted text-muted-foreground"}`}>{p.published ? "Live" : "Draft"}</span>

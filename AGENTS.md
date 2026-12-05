@@ -58,3 +58,4 @@ use the editor.
 
 ## Hosting
 - The site is also hosted on Vercel, which has no runtime Supabase vars or service-role key: server code reads Supabase config via `src/lib/supabase-env.server.ts` (falls back to build-inlined VITE_* values) and must not need the service-role key.
+- Public storage reads must match a saved website image or published blog cover/gallery reference; admin previews download with the admin session through PrivateImage, and public image responses must not cache revoked access.
