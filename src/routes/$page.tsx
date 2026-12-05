@@ -7,7 +7,6 @@ export const Route = createFileRoute("/$page")({
       "about.html": "About",
       "service.html": "Services",
       "blog.html": "Blog",
-      "appoinment.html": "Appointment",
       "contact.html": "Contact",
     };
     const label = labels[params.page] ?? "Page";

@@ -11,7 +11,6 @@ const PAGES = [
   { slug: "index", label: "Home" },
   { slug: "about", label: "About" },
   { slug: "service", label: "Services" },
-  { slug: "appoinment", label: "Appointment" },
   { slug: "contact", label: "Contact" },
 ] as const;
 

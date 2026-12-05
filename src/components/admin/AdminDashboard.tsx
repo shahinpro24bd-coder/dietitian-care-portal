@@ -49,7 +49,6 @@ export const EDITABLE_PAGES = [
   { slug: "index", label: "Home", desc: "Hero, about the dietician, services, before & after, FAQ", icon: Home },
   { slug: "about", label: "About", desc: "Dietician Sanzida Sharmeen's story, training and values", icon: Info },
   { slug: "service", label: "Services", desc: "All nutrition services", icon: Stethoscope },
-  { slug: "appoinment", label: "Appointment", desc: "Booking page and form texts", icon: CalendarCheck },
   { slug: "contact", label: "Contact", desc: "Contact details and form", icon: Mail },
 ] as const;
 

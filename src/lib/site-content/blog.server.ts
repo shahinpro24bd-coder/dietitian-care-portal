@@ -184,7 +184,7 @@ ${picturesHtml}
 <a href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
 <a href="https://wa.me/?text=${shareUrl}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
 <button type="button" data-bl-copy><i class="fas fa-link" aria-hidden="true"></i><span>${t.copy}</span></button></div></div>
-<div class="bl-aside-card bl-cta"><strong>${t.ctaTitle}</strong><p>${t.ctaText}</p><a class="bl-cta-btn" href="/appoinment.html${langQ}">${t.ctaBtn} <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+<div class="bl-aside-card bl-cta"><strong>${t.ctaTitle}</strong><p>${t.ctaText}</p><a class="bl-cta-btn" href="/contact.html${langQ}">${t.ctaBtn} <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
 </aside>
 </div>
 ${relatedHtml}
