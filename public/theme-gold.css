@@ -526,3 +526,35 @@ html[lang="bn"] :is(p, h1, h2, h3, h4, h5, h6, li, label, blockquote, figcaption
 }
 
 .appt-tile-value, .profile-detail .value, .footer a[href^="mailto"] { overflow-wrap: anywhere; }
+
+/* Discreet shared footer access; authentication remains on the admin page. */
+.footer-admin-access { margin-top: 14px; }
+.footer-admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--nav-border);
+  border-radius: 6px;
+  background: var(--brand-gold-deep);
+  color: var(--nav-surface);
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color .18s ease, transform .18s ease;
+}
+.footer-admin-btn:hover {
+  background: var(--brand-gold-dark);
+  color: var(--nav-surface);
+  transform: translateY(-1px);
+}
+.footer-admin-btn:active { transform: translateY(1px); }
+.footer-admin-btn:focus-visible {
+  outline: 2px solid var(--nav-surface);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-admin-btn { transition: none; transform: none; }
+}
