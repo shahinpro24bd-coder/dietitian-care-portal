@@ -1749,6 +1749,17 @@
     display: none;
 }
 
+/* Larger hero portrait: the figure is scaled up and its hem runs off the
+   panel's bottom edge, so the portrait reads at the panel's full height. */
+@media (min-width: 981px) {
+    .hero-reference-doctor {
+        height: 131%;
+        width: auto;
+        max-height: none;
+        bottom: -40.5%;
+    }
+}
+
 /* Wider desktop hero */
 @media (min-width: 1200px) {
     .hero-reference {
